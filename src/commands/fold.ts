@@ -1,4 +1,4 @@
-import { defineCommand } from '@crustjs/core'
+import { defineCommand } from 'crustjs'
 import { existsSync } from 'node:fs'
 import { loadConfig } from '../config.ts'
 import { branchExists, git, gitInherit, isAncestor, isDirty, listWorktrees, repoRoot, shortSha, type WorktreeEntry } from '../git.ts'
@@ -84,9 +84,9 @@ export const foldCommand = defineCommand('fold', { description: 'Fast-forward th
     .args({ name: 'branch', type: 'string', description: 'Branch name', required: true })
     .flags({
       into: { type: 'string', description: 'Target branch (default: config base)' },
-      remove: { type: 'boolean', short: 'r', noNegate: true, description: 'Remove the worktree after folding' },
-      force: { type: 'boolean', short: 'f', noNegate: true, description: 'With --remove: ignore failing destroy tasks' },
-      'delete-branch': { type: 'boolean', short: 'd', noNegate: true, description: 'With --remove: also delete the branch' },
+      remove: { type: 'boolean', short: 'r', description: 'Remove the worktree after folding' },
+      force: { type: 'boolean', short: 'f', description: 'With --remove: ignore failing destroy tasks' },
+      'delete-branch': { type: 'boolean', short: 'd', description: 'With --remove: also delete the branch' },
     })
     .action(async ({ args, flags }) => {
       await foldWorktree(process.cwd(), args.branch, {

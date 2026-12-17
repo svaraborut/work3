@@ -5,26 +5,25 @@
     "": {
       "name": "work3",
       "devDependencies": {
-        "@crustjs/core": "^0.6.1",
-        "@crustjs/extensions": "^0.6.1",
         "@types/bun": "^1.4.4",
+        "crustjs": "^0.12.0",
         "typescript": "^7.0.2",
         "zod": "^4.6.7",
       },
     },
   },
   "packages": {
-    "@crustjs/core": ["@crustjs/core@0.6.1", "", { "dependencies": { "@crustjs/utils": "^0.3.1" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-lp5txkeFgbLkkhjj3lkbbXuT4PpTPIbgkotB/ihFoosfgMNPklZARz+Ag94ncT+3MZppg5MqjNHiOXSL4VO5aw=="],
+    "@crustjs/format": ["@crustjs/format@0.1.0", "", { "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-y8bxdR+jVZ0iyUMhcL8p1ahpegD9fPI7PYTf3sGdvWzrN9iDDm2ZtAGin9eZ9+jGKYtJzQEs/S/UEZeHSbWXXw=="],
 
-    "@crustjs/extensions": ["@crustjs/extensions@0.6.1", "", { "dependencies": { "@crustjs/prompts": "^0.3.1", "@crustjs/store": "^0.5.1", "@crustjs/style": "^0.4.1", "@crustjs/utils": "^0.3.1" }, "peerDependencies": { "@crustjs/core": "^0.6.1", "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-u4GClgnuuTqGJBcOe7YnhESgrxQBWs3JzqcnGnR572jNYexoMWrpN4uTvXfsVJV3zgHixhJEP9Ov/f0u0RS9AA=="],
+    "@crustjs/progress": ["@crustjs/progress@0.4.2", "", { "dependencies": { "@crustjs/format": "^0.1.0", "@crustjs/style": "^0.7.0", "@crustjs/utils": "^0.6.0" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-0fHyUhKS3i8kSQ4ung/2sd3gv/fZWCucamDPgGGDKZ6OJjqTFHGLUT6RMBtcKqu1x35RJrWRAobk102t0sNhBQ=="],
 
-    "@crustjs/prompts": ["@crustjs/prompts@0.3.1", "", { "dependencies": { "@crustjs/style": "^0.4.1", "@crustjs/utils": "^0.3.1" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-OPkj2Z7dBPXuspPP4/Oq+jx09b9XbJK62jxgiOBDSnX0EEj8ZtRYa3fb6d7Ojlf2kiOA5Qm0L4WO/4Au61arYg=="],
+    "@crustjs/prompts": ["@crustjs/prompts@0.7.0", "", { "dependencies": { "@crustjs/format": "^0.1.0", "@crustjs/style": "^0.7.0", "@crustjs/utils": "^0.6.0" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-rJehE2BacVULLSfJHMRGeU3nUsLvVuseBSO+t7NnOwNFuNKsyw+mucJPGmzlmLAHZpvGQnV9MkInVjsaJiNl4Q=="],
 
-    "@crustjs/store": ["@crustjs/store@0.5.1", "", { "dependencies": { "@crustjs/utils": "^0.3.1" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-JxldpaoxPk9uDLADbkRm5jrpmbm8jzH2m75VZcQ1/RHIBNXViQEwDmx5ZVhBSLfb/nLlMdECQ41squ1a3H7tkA=="],
+    "@crustjs/store": ["@crustjs/store@0.8.1", "", { "dependencies": { "@crustjs/utils": "^0.6.0" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-IGc7uo7hsRHpVOhWx2rUUABZSw+yKo0LrL9eFh5JSje3Zr354FJYdi/ANNWH94T4cttPT63rH+XTmBkbrBSUIw=="],
 
-    "@crustjs/style": ["@crustjs/style@0.4.1", "", { "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-wivZ77KOyzqnxVipu9CzVeYIvtSpilt+KVCRdppVpD80wCiJ07h0/MUflQ1Rj3bHuWu8Qkbsf8m8fr940XoXVw=="],
+    "@crustjs/style": ["@crustjs/style@0.7.0", "", { "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-RDgOTUlVtMNYqq0fki8CmoWQClWxT4MHOsEbLZsd6M1+PbZs/yrz8fW+mSxeamU8zneqBaROaWcrHG/ZXC3+zQ=="],
 
-    "@crustjs/utils": ["@crustjs/utils@0.3.1", "", {}, "sha512-RWbZ3UWl6Psy9Qvz6JWdip7XMBWNPpn3CA8OR29dzvMVJbfy/U5VaSCSBkqV/0mYcan6YQ31ghK5Bs+Fx2B9Hw=="],
+    "@crustjs/utils": ["@crustjs/utils@0.6.0", "", {}, "sha512-+fkrm7e2qB0zXhDPg8c6N1g8IHm45Qn1XGKUnkyEH+NjY1JGjnd6INtsudnxEQ5rhx7GO4ZmboxKOQxo6M2cKw=="],
 
     "@types/bun": ["@types/bun@1.4.4", "", { "dependencies": { "bun-types": "1.4.4" } }, "sha512-9wkRDXUXK124pEnAutE6n/l18j+i9GC5IAHK8TmX/2nlySETmky0OU6yL5U8pW1AoKh++AN9auDCr647BfurjQ=="],
 
@@ -71,6 +70,8 @@
     "@typescript/typescript-win32-x64": ["@typescript/typescript-win32-x64@7.0.2", "", { "os": "win32", "cpu": "x64" }, "sha512-0BQ3HkAHHlKLSp1qRvf3SUhGpGsDuhB/jgFw75guyqbxJqEaS0Cw/VFO8i2nHglJUzQCRtMMR/IBAKE3ETMC4g=="],
 
     "bun-types": ["bun-types@1.4.4", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-yjrJh5oGX7mMPKGd19YXyIjmEuj4G4zNC30bs7PM9Az7NQ3ndF3j6hbeRdvJTRQEhJ/FYQwW0a2moweEi2hMxQ=="],
+
+    "crustjs": ["crustjs@0.12.0", "", { "dependencies": { "@crustjs/format": "^0.1.0", "@crustjs/progress": "^0.4.2", "@crustjs/prompts": "^0.7.0", "@crustjs/store": "^0.8.1", "@crustjs/style": "^0.7.0", "@crustjs/utils": "^0.6.0" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-WMGeUAF+XDdbjMhSUQcsBYGKCWEfQ4OwbO4MbFFVohrD4zDLtFiYuAkNxUGDoxMpZjtsOh0WEzJhdxe206hgrg=="],
 
     "typescript": ["typescript@7.0.2", "", { "optionalDependencies": { "@typescript/typescript-aix-ppc64": "7.0.2", "@typescript/typescript-darwin-arm64": "7.0.2", "@typescript/typescript-darwin-x64": "7.0.2", "@typescript/typescript-freebsd-arm64": "7.0.2", "@typescript/typescript-freebsd-x64": "7.0.2", "@typescript/typescript-linux-arm": "7.0.2", "@typescript/typescript-linux-arm64": "7.0.2", "@typescript/typescript-linux-loong64": "7.0.2", "@typescript/typescript-linux-mips64el": "7.0.2", "@typescript/typescript-linux-ppc64": "7.0.2", "@typescript/typescript-linux-riscv64": "7.0.2", "@typescript/typescript-linux-s390x": "7.0.2", "@typescript/typescript-linux-x64": "7.0.2", "@typescript/typescript-netbsd-arm64": "7.0.2", "@typescript/typescript-netbsd-x64": "7.0.2", "@typescript/typescript-openbsd-arm64": "7.0.2", "@typescript/typescript-openbsd-x64": "7.0.2", "@typescript/typescript-sunos-x64": "7.0.2", "@typescript/typescript-win32-arm64": "7.0.2", "@typescript/typescript-win32-x64": "7.0.2" }, "bin": { "tsc": "bin/tsc" } }, "sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA=="],
 

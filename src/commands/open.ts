@@ -1,4 +1,4 @@
-import { defineCommand } from '@crustjs/core'
+import { defineCommand } from 'crustjs'
 import { existsSync } from 'node:fs'
 import { loadConfig, type Config } from '../config.ts'
 import { branchExists, gitInherit, gitRaw, listWorktrees, refExists, repoRoot } from '../git.ts'
@@ -88,7 +88,7 @@ export const openCommand = defineCommand(
         from: { type: 'string', description: 'Base ref for new branches (default: config base)' },
         claude: { type: 'boolean', default: true, description: 'Start claude with remote control (--no-claude to skip)' },
       })
-      .action(async ({ args, flags }) => {
-        process.exitCode = await openWorktree(process.cwd(), args.branch, { from: flags.from, claude: flags.claude })
+      .action(async ({ args, flags, exitCode }) => {
+        exitCode(await openWorktree(process.cwd(), args.branch, flags))
       }),
 )

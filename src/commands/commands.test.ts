@@ -1,3 +1,4 @@
+import { $ } from 'bun'
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -39,12 +40,16 @@ describe('worktree lifecycle', () => {
     expect(readFileSync(join(root, '.gitignore'), 'utf8')).toContain('/worktrees/')
     await commitAll('config')
 
+    const cli = join(import.meta.dir, '..', 'cli.ts')
+    expect(await $`${process.execPath} ${cli} list`.cwd(root).text()).toBe('No worktrees\n')
+
     const dir = join(root, 'worktrees', 'feat--a')
     expect(await openWorktree(root, 'feat/a', { claude: false })).toBe(0)
     expect(readFileSync(join(dir, '.marker'), 'utf8').trim()).toBe('feat/a')
 
     const { worktrees } = await managedWorktrees(dir)
     expect(worktrees.map((wt) => [wt.branch, wt.status])).toEqual([['feat/a', 'dirty']])
+    expect(await $`${process.execPath} ${cli} ls`.cwd(dir).text()).toBe(`feat/a  dirty    ${join('worktrees', 'feat--a')}\n`)
 
     await expect(removeWorktree(root, 'feat/a', { force: false, deleteBranch: false })).rejects.toThrow(/--force/)
     expect(existsSync(join(root, 'destroyed.txt'))).toBe(false)

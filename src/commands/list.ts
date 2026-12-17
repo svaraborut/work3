@@ -1,4 +1,4 @@
-import { defineCommand } from '@crustjs/core'
+import { defineCommand } from 'crustjs'
 import { existsSync } from 'node:fs'
 import { relative } from 'node:path'
 import { loadConfig } from '../config.ts'
@@ -24,16 +24,14 @@ export async function managedWorktrees(cwd: string): Promise<{ root: string; wor
 }
 
 export const listCommand = defineCommand('list', { description: 'List managed worktrees', aliases: ['ls'] }, (cmd) =>
-  cmd.action(async () => {
-    const { root, worktrees } = await managedWorktrees(process.cwd())
-    if (!worktrees.length) {
-      console.log('No worktrees')
-      return
-    }
-    const width = Math.max(...worktrees.map((wt) => (wt.branch ?? '(detached)').length))
-    for (const wt of worktrees) {
-      const branch = (wt.branch ?? '(detached)').padEnd(width)
-      console.log(`${branch}  ${wt.status.padEnd(7)}  ${relative(root, wt.path)}`)
-    }
-  }),
+  cmd
+    .action(() => managedWorktrees(process.cwd()))
+    .print(({ root, worktrees }, { stdout }) => {
+      if (!worktrees.length) return 'No worktrees'
+      const width = Math.max(...worktrees.map((wt) => (wt.branch ?? '(detached)').length))
+      for (const wt of worktrees) {
+        const branch = (wt.branch ?? '(detached)').padEnd(width)
+        stdout(`${branch}  ${wt.status.padEnd(7)}  ${relative(root, wt.path)}`)
+      }
+    }),
 )

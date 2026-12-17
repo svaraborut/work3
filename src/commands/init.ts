@@ -1,4 +1,4 @@
-import { defineCommand } from '@crustjs/core'
+import { defineCommand } from 'crustjs'
 import { existsSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { findConfigFiles } from '../config.ts'
@@ -46,7 +46,7 @@ export async function initRepo(cwd: string, yaml: boolean): Promise<string> {
 export const initCommand = defineCommand('init', { description: 'Create a worktree config in the current repository' }, (cmd) =>
   cmd
     .flags({
-      yaml: { type: 'boolean', noNegate: true, description: 'Write worktree.yaml instead of worktree.json' },
+      yaml: { type: 'boolean', description: 'Write worktree.yaml instead of worktree.json' },
     })
     .action(async ({ flags }) => {
       await initRepo(process.cwd(), flags.yaml ?? false)

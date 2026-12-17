@@ -1,4 +1,4 @@
-import { defineCommand } from '@crustjs/core'
+import { defineCommand } from 'crustjs'
 import { existsSync } from 'node:fs'
 import { loadConfig } from '../config.ts'
 import { gitInherit, isDirty, listWorktrees, repoRoot, trackedLinks } from '../git.ts'
@@ -43,8 +43,8 @@ export const removeCommand = defineCommand('remove', { description: 'Run destroy
   cmd
     .args({ name: 'branch', type: 'string', description: 'Branch name', required: true })
     .flags({
-      force: { type: 'boolean', short: 'f', noNegate: true, description: 'Ignore dirty state and failing destroy tasks' },
-      'delete-branch': { type: 'boolean', short: 'd', noNegate: true, description: 'Also delete the branch' },
+      force: { type: 'boolean', short: 'f', description: 'Ignore dirty state and failing destroy tasks' },
+      'delete-branch': { type: 'boolean', short: 'd', description: 'Also delete the branch' },
     })
     .action(async ({ args, flags }) => {
       await removeWorktree(process.cwd(), args.branch, {
